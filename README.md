@@ -15,7 +15,7 @@ Requirements: x86-64 Linux host with Docker Engine 24+ (Compose plugin), network
 ```bash
 sudo mkdir -p /opt/vmstack && cd /opt/vmstack
 sudo curl -fsSLO https://raw.githubusercontent.com/vmstack-io/vmstack/main/docker-compose.yml
-sudo curl -fsSL -o .env https://raw.githubusercontent.com/vmstack-io/vmstack/main/.env.example
+sudo curl -fsSL -o .env https://raw.githubusercontent.com/vmstack-io/vmstack/main/env.example
 sudo nano .env          # set VMSTACK_URL, VMSTACK_SECRET (openssl rand -hex 32), VMSTACK_ADMIN_EMAIL
 sudo docker compose up -d
 ```
