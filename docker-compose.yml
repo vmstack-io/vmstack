@@ -1,6 +1,7 @@
 services:
   vmstack:
-    image: ghcr.io/vmstack-io/vmstack:latest
+    # Pin a version in .env (VMSTACK_VERSION) so updates happen only when you choose.
+    image: ghcr.io/vmstack-io/vmstack:${VMSTACK_VERSION:-latest}
     platform: linux/amd64
     container_name: vmstack
     restart: unless-stopped

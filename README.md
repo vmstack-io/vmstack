@@ -10,37 +10,64 @@
 
 ## Quick start
 
-Requirements: x86-64 Linux host with Docker Engine 24+ (Compose plugin), network access to Proxmox VE 8.x/9.x on port 8006.
+Requirements:
+
+- x86-64 Linux host with Docker Engine 24+ and the Compose plugin
+- Network access from that host to Proxmox VE 8.x or 9.x on port 8006
+- At least one VM template with cloud-init and the QEMU guest agent (see [docs/templates.md](docs/templates.md))
 
 ```bash
 sudo mkdir -p /opt/vmstack && cd /opt/vmstack
 sudo curl -fsSLO https://raw.githubusercontent.com/vmstack-io/vmstack/main/docker-compose.yml
-sudo curl -fsSL -o .env https://raw.githubusercontent.com/vmstack-io/vmstack/main/env.example
+sudo curl -fsSL -o .env https://raw.githubusercontent.com/vmstack-io/vmstack/main/.env.example
+sudo chmod 600 .env     # .env contains your secret
 sudo nano .env          # set VMSTACK_URL, VMSTACK_SECRET (openssl rand -hex 32), VMSTACK_ADMIN_EMAIL
 sudo docker compose up -d
 ```
 
 Then open `http://<host-ip>:8080`, create the admin account and add your Proxmox node.
 
+<!-- TODO Yves: describe in one line how the first admin sets a password (email link? first-login form?) -->
+
 ## Proxmox API token
 
-Run on your Proxmox node as root:
+VMStack connects with its own Proxmox user and API token, never with root. Run on your Proxmox node as root.
+
+**Proxmox VE 9.x**
 
 ```bash
 pveum user add vmstack@pve --comment "VMStack portal"
-pveum role add VMStackRole -privs "VM.Allocate VM.Clone VM.Audit VM.PowerMgmt VM.Console VM.Config.Disk VM.Config.CPU VM.Config.Memory VM.Config.Network VM.Config.Options VM.Config.Cloudinit VM.Config.CDROM Datastore.AllocateSpace Datastore.Audit SDN.Use Sys.Audit Pool.Audit"
+pveum role add VMStackRole -privs "VM.Allocate VM.Clone VM.Audit VM.PowerMgmt VM.Console VM.Config.Disk VM.Config.CPU VM.Config.Memory VM.Config.Network VM.Config.Options VM.Config.Cloudinit VM.Config.CDROM VM.GuestAgent.Audit Datastore.AllocateSpace Datastore.Audit SDN.Use Sys.Audit Pool.Audit"
 pveum acl modify / --users vmstack@pve --roles VMStackRole
 pveum user token add vmstack@pve vmstack --privsep 0
 ```
 
+**Proxmox VE 8.x** — same commands, but replace `VM.GuestAgent.Audit` with `VM.Monitor` in the role.
+
+VMStack reads each VM's IP address through the QEMU guest agent: that needs `VM.GuestAgent.Audit` on 9.x and `VM.Monitor` on 8.x.
+
 Copy the token secret — Proxmox shows it only once. In VMStack, add the node with token ID `vmstack@pve!vmstack` and that secret.
+
+## Pro license
+
+After purchase you receive a license key. In VMStack, open the admin dashboard → **License Info** and paste the key. Pro unlocks multiple nodes and more than 3 users.
 
 ## Update
 
 ```bash
 cd /opt/vmstack
+sudo nano .env          # set VMSTACK_VERSION to the new version
 sudo docker compose pull && sudo docker compose up -d
 ```
+
+Back up first: see [docs/backup.md](docs/backup.md).
+
+## More documentation
+
+- [VM templates (Ubuntu, Windows 11)](docs/templates.md)
+- [HTTPS with a reverse proxy](docs/https.md)
+- [Backup and restore](docs/backup.md)
+- [Troubleshooting](docs/troubleshooting.md)
 
 ## Support
 
@@ -48,4 +75,4 @@ Community support via [GitHub Discussions](https://github.com/vmstack-io/vmstack
 
 ---
 
-VMStack is developed by [BlueSense](https://vmstack.io), Aalst, Belgium. Free to use within the limits of the Free edition; see LICENSE.
+VMStack is developed by [BlueSense](https://vmstack.io), Aalst, Belgium. Free to use within the limits of the Free edition; see [LICENSE](LICENSE).
