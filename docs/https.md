@@ -1,6 +1,6 @@
 # HTTPS with a reverse proxy
 
-VMStack serves plain HTTP on port 8080. In production, put a reverse proxy in front of it so students and teachers connect over HTTPS.
+VMStack serves plain HTTP (port 3000 inside the container, published as 8080 on the host). In production, put a reverse proxy in front of it so students and teachers connect over HTTPS.
 
 ## Caddy (simplest)
 
@@ -22,7 +22,7 @@ Add `caddy-data:` under `volumes:` at the bottom of the file, and create a `Cadd
 
 ```
 vmstack.yourschool.be {
-    reverse_proxy vmstack:8080
+    reverse_proxy vmstack:3000
 }
 ```
 
@@ -30,7 +30,7 @@ Caddy gets a Let's Encrypt certificate automatically if the name is reachable fr
 
 Then:
 
-1. Set `VMSTACK_URL=https://vmstack.yourschool.be` in `.env`.
+1. Set `PORTAL_BASE_URL=https://vmstack.yourschool.be` in `.env`.
 2. Remove the `ports:` section of the `vmstack` service, so the portal is no longer reachable over plain HTTP.
 3. Run `sudo docker compose up -d`.
 

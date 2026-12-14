@@ -21,11 +21,11 @@ sudo mkdir -p /opt/vmstack && cd /opt/vmstack
 sudo curl -fsSLO https://raw.githubusercontent.com/vmstack-io/vmstack/main/docker-compose.yml
 sudo curl -fsSL -o .env https://raw.githubusercontent.com/vmstack-io/vmstack/main/.env.example
 sudo chmod 600 .env     # .env contains your secret
-sudo nano .env          # set VMSTACK_URL, VMSTACK_SECRET (openssl rand -hex 32), VMSTACK_ADMIN_EMAIL
+sudo nano .env          # fill in the REQUIRED lines (portal URL, secrets, Proxmox, email)
 sudo docker compose up -d
 ```
 
-Then open `http://<host-ip>:8080`, create the admin account and add your Proxmox node.
+Then open `http://<host-ip>:8080` and sign in with the admin account.
 
 <!-- TODO Yves: describe in one line how the first admin sets a password (email link? first-login form?) -->
 

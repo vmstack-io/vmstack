@@ -6,10 +6,14 @@ services:
     container_name: vmstack
     restart: unless-stopped
     env_file: .env
+    environment:
+      - NODE_ENV=production
     ports:
-      - "8080:8080"
+      # The portal listens on port 3000 inside the container; open it on port 8080 of the host.
+      - "8080:3000"
     volumes:
-      - vmstack-data:/data
+      # Database and settings. A named volume keeps the right file permissions.
+      - vmstack-data:/app/data
 
 volumes:
   vmstack-data:
