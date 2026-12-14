@@ -13,6 +13,23 @@ Any SMTP server with STARTTLS on port 587 works.
 | User | the full mailbox address |
 | Password | an **app password** (Google account → Security → 2-Step Verification → App passwords), not your normal password |
 
+## Brevo (SMTP relay, free up to 300 mails a day)
+
+1. Create a Brevo account and add your domain under *Senders, Domains & Dedicated IPs → Domains*. Add the DNS records Brevo shows (keep a single SPF record: add Brevo's `include:` to your existing one).
+2. Add a sender, e.g. `noreply@yourschool.be`.
+3. Create an SMTP key under *SMTP & API → SMTP*.
+4. In VMStack → Email Settings:
+
+| Field | Value |
+|---|---|
+| SMTP host | `smtp-relay.brevo.com` |
+| Port | `587` |
+| User | your Brevo SMTP login (`…@smtp-brevo.com`) |
+| Password | the SMTP key |
+| From address | `VMStack <noreply@yourschool.be>` — must be a sender or domain verified in Brevo |
+
+Mailgun and Amazon SES work the same way: always fill in **From address**, because their SMTP login is not a valid sender.
+
 ## Microsoft 365
 
 | Field | Value |
