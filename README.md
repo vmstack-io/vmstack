@@ -25,7 +25,9 @@ sudo nano .env          # fill in the REQUIRED lines (portal URL, secrets, Proxm
 sudo docker compose up -d
 ```
 
-Then open `http://<host-ip>:8080` and sign in with the admin account.
+Then open the admin dashboard at `http://<host-ip>:8080/admin.html` and sign in with the `ADMIN_PASSWORD` from your `.env`. Users register and sign in at `http://<host-ip>:8080`.
+
+Next, open **Email Settings** in the admin dashboard, enter your SMTP server and click **Send Test**: VMStack needs email for account confirmation and password resets. Using Microsoft 365? See [docs/email.md](docs/email.md).
 
 <!-- TODO Yves: describe in one line how the first admin sets a password (email link? first-login form?) -->
 
@@ -46,7 +48,21 @@ pveum user token add vmstack@pve vmstack --privsep 0
 
 VMStack reads each VM's IP address through the QEMU guest agent: that needs `VM.GuestAgent.Audit` on 9.x and `VM.Monitor` on 8.x.
 
-Copy the token secret — Proxmox shows it only once. In VMStack, add the node with token ID `vmstack@pve!vmstack` and that secret.
+Copy the token secret — Proxmox shows it only once. In the admin dashboard → **Nodes**, add the node with:
+
+| Field | Value |
+|---|---|
+| Node name | the exact Proxmox node name, as shown in the Proxmox tree (e.g. `pve3`) |
+| API user | `vmstack@pve` |
+| API token | `vmstack=<secret>` — token ID, `=`, then the secret |
+
+Test the token from the Docker host first if adding the node fails:
+
+```bash
+curl -k -H 'Authorization: PVEAPIToken=vmstack@pve!vmstack=<secret>' https://<proxmox-ip>:8006/api2/json/nodes
+```
+
+A JSON list with your node means the token works.
 
 ## Pro license
 
@@ -65,6 +81,7 @@ Back up first: see [docs/backup.md](docs/backup.md).
 ## More documentation
 
 - [VM templates (Ubuntu, Windows 11)](docs/templates.md)
+- [Email (SMTP, Microsoft 365, Gmail)](docs/email.md)
 - [HTTPS with a reverse proxy](docs/https.md)
 - [Backup and restore](docs/backup.md)
 - [Troubleshooting](docs/troubleshooting.md)
