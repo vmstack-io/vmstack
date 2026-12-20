@@ -6,7 +6,7 @@
 - Template-based VM provisioning with per-node limits
 - Runs as Docker containers next to your Proxmox cluster
 
-**Free edition:** 1 Proxmox node, up to 3 users. Need more nodes or users? See [vmstack.io](https://vmstack.io) for a Pro license.
+**Free edition:** 1 Proxmox node, up to 3 users. Need more nodes or users? See [vmstack.io](https://vmstack.io) for a Pro or Unlimited license.
 
 ## Quick start
 
@@ -28,8 +28,6 @@ sudo docker compose up -d
 Then open the admin dashboard at `http://<host-ip>:8080/admin.html` and sign in with the `ADMIN_PASSWORD` from your `.env`. Users register and sign in at `http://<host-ip>:8080`.
 
 Next, open **Email Settings** in the admin dashboard, enter your SMTP server and click **Send Test**: VMStack needs email for account confirmation and password resets. Using Microsoft 365? See [docs/email.md](docs/email.md).
-
-<!-- TODO Yves: describe in one line how the first admin sets a password (email link? first-login form?) -->
 
 ## Proxmox API token
 
@@ -64,9 +62,15 @@ curl -k -H 'Authorization: PVEAPIToken=vmstack@pve!vmstack=<secret>' https://<pr
 
 A JSON list with your node means the token works.
 
-## Pro license
+## Pro and Unlimited licenses
 
-After purchase you receive a license key. In VMStack, open the admin dashboard → **License Info** and paste the key. Pro unlocks multiple nodes and more than 3 users.
+| Plan | Nodes | Users | Audit log |
+|---|---|---|---|
+| Free | 1 | 3 | – |
+| Pro | 3 | 25 | – |
+| Unlimited | unlimited | unlimited | ✓ |
+
+After purchase you receive a license key. In VMStack, open the admin dashboard → **License Info** and paste the key; no restart is needed. The server needs outbound HTTPS access to `license.vmstack.io`.
 
 ## Update
 
