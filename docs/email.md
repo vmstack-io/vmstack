@@ -13,22 +13,15 @@ Any SMTP server with STARTTLS on port 587 works.
 | User | the full mailbox address |
 | Password | an **app password** (Google account → Security → 2-Step Verification → App passwords), not your normal password |
 
-## Brevo (SMTP relay, free up to 300 mails a day)
+## Transactional email service
 
-1. Create a Brevo account and add your domain under *Senders, Domains & Dedicated IPs → Domains*. Add the DNS records Brevo shows (keep a single SPF record: add Brevo's `include:` to your existing one).
-2. Add a sender, e.g. `noreply@yourschool.be`.
-3. Create an SMTP key under *SMTP & API → SMTP*.
-4. In VMStack → Email Settings:
+No mail server of your own? Any transactional email service with an SMTP relay works, for example Amazon SES, Mailgun, Postmark or SendGrid. Prefer the EU region of the service, or an EU-based service such as Scaleway Transactional Email, when you send mail to students in the EU.
 
-| Field | Value |
-|---|---|
-| SMTP host | `smtp-relay.brevo.com` |
-| Port | `587` |
-| User | your Brevo SMTP login (`…@smtp-brevo.com`) |
-| Password | the SMTP key |
-| From address | `VMStack <noreply@yourschool.be>` — must be a sender or domain verified in Brevo |
+1. Add your domain at the service and publish the DNS records it shows. Keep a single SPF record: add the service's `include:` to your existing one.
+2. Create SMTP credentials.
+3. In VMStack → Email Settings, fill in the service's SMTP host, port `587`, the SMTP user and password, and always a **From address** on your verified domain, e.g. `VMStack <noreply@yourschool.be>`. The SMTP login of these services is not a valid sender.
 
-Mailgun and Amazon SES work the same way: always fill in **From address**, because their SMTP login is not a valid sender.
+Turn off **click and open tracking** at the service. Click tracking rewrites the links in confirmation and password-reset mails, which makes them look like phishing and can break them. Avoid services that add an unsubscribe link to transactional mail: a user who clicks it no longer receives password resets.
 
 ## Microsoft 365
 
@@ -44,12 +37,12 @@ Many Microsoft 365 tenants block SMTP login. You then see:
 535 5.7.139 Authentication unsuccessful, SmtpClientAuthentication is disabled for the Tenant
 ```
 
-Microsoft is also turning off SMTP login with a password (basic authentication) by default. Options:
+Microsoft is also turning off SMTP login with a password (basic authentication): from the end of December 2026 it is disabled by default in every tenant (an admin can still turn it back on), and Microsoft will announce a final removal date in the second half of 2027. Options:
 
 1. **Ask your Microsoft 365 admin** to allow SMTP AUTH for that one mailbox only (Exchange admin center → the mailbox → Email apps → *Authenticated SMTP*). This is a temporary fix: Microsoft plans to remove password-based SMTP login.
-2. **Use an SMTP relay**: your school's own mail relay, or a transactional email service (for example Brevo, Mailgun or Amazon SES) with your own domain and SPF/DKIM records.
+2. **Use an SMTP relay**: your school's own mail relay, or a transactional email service (see above) with your own domain and SPF/DKIM records.
 
-<!-- TODO: Microsoft Graph sendMail support is on the roadmap -->
+Sign-in with Microsoft (OAuth), which works without SMTP passwords, is planned for VMStack 1.4.
 
 ## Delivery tips
 
