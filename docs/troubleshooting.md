@@ -20,7 +20,19 @@ The template still has a machine-id, so every clone sends the same DHCP client I
 
 ## "Permission check failed" errors
 
-The API token is missing a privilege. Compare the role with the list in the [README](../README.md): `pveum role list | grep VMStack`.
+The API token is missing a privilege. Compare the role with the list in the [README](../README.md): `pveum role list | grep VMStackRole`.
+
+## "No node has room for this template"
+
+Every node's RAM budget is full for this template. On the **Nodes** page, the *RAM budget* column shows what is allocated and why (click ⓘ). Free RAM by deleting VMs, raise the overcommit, count only VMStack's stopped VMs, or add a node. See [nodes.md](nodes.md).
+
+## "Template not saved"
+
+When you save a template, VMStack checks every linked VMID on its node:
+
+- *is a regular VM, not a template*: in Proxmox, right-click the VM → **Convert to template**.
+- *is a container (LXC)*: VMStack deploys VMs, so link a VM template instead.
+- *does not exist on this node*: check the VMID in the Proxmox tree of that node.
 
 ## Logs
 

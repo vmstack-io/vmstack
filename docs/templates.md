@@ -41,3 +41,9 @@ qm template 9000
 <!-- TODO Yves: describe your Windows 11 template: cloudbase-init, VirtIO drivers + guest agent, sysprep, how the IP is set via cloud-init -->
 
 Requirements are the same: Cloudbase-Init (the Windows version of cloud-init), the VirtIO drivers with the QEMU guest agent, and a generalized (sysprepped) image.
+
+## Linking a template in VMStack
+
+In the admin dashboard → **Templates**, create a template and link it to a VMID on each node where students may get it. Each node has its own copy of the template, with its own VMID. The CPU, RAM and disk size you set in VMStack are applied to every new VM, so one Proxmox template can serve several VMStack templates (for example *Ubuntu Small*, 2 GB, and *Ubuntu Large*, 4 GB).
+
+VMStack checks each VMID when you save: it must be a VM template, not a regular VM or a container.
