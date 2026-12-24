@@ -62,7 +62,7 @@ curl -k -H 'Authorization: PVEAPIToken=vmstack@pve!vmstack=<secret>' https://<pr
 
 A JSON list with your node means the token works.
 
-Using several nodes or a cluster? See [docs/nodes.md](docs/nodes.md): how VMStack places VMs, and how to tune the RAM budget per node.
+Using several nodes or a cluster? See [docs/nodes.md](docs/nodes.md) (from 1.4.0): how VMStack places VMs, and how to tune the RAM budget per node.
 
 ## Pro and Unlimited licenses
 

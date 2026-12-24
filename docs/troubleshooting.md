@@ -22,11 +22,11 @@ The template still has a machine-id, so every clone sends the same DHCP client I
 
 The API token is missing a privilege. Compare the role with the list in the [README](../README.md): `pveum role list | grep VMStackRole`.
 
-## "No node has room for this template"
+## "No node has room for this template" (1.4.0)
 
 Every node's RAM budget is full for this template. On the **Nodes** page, the *RAM budget* column shows what is allocated and why (click ⓘ). Free RAM by deleting VMs, raise the overcommit, count only VMStack's stopped VMs, or add a node. See [nodes.md](nodes.md).
 
-## "Template not saved"
+## "Template not saved" (1.4.0)
 
 When you save a template, VMStack checks every linked VMID on its node:
 

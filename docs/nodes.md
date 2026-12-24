@@ -1,5 +1,7 @@
 # Nodes and VM placement
 
+> Available from VMStack 1.4.0.
+
 VMStack can spread student VMs over several Proxmox nodes (Pro and Unlimited). When a student deploys a VM, VMStack picks the node with the most room left, based on a **RAM budget** per node.
 
 ## Adding the nodes of a cluster
